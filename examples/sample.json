@@ -1,0 +1,20 @@
+{
+  "artifacts": [
+    {
+      "id": "dataset",
+      "content": "original synthetic fixture",
+      "sha256": "cb2b25e93874e4d67b712288cdb7128faf2fc0f9f92b2cce9c87ca05958ca28f"
+    },
+    {
+      "id": "evaluation",
+      "content": "fixture result",
+      "sha256": "bc4e5d54eb57cccf71e6b1e926ea7fe979ee04cdc883ba550ac827f576e89787"
+    }
+  ],
+  "links": [
+    {
+      "from": "evaluation",
+      "to": "dataset"
+    }
+  ]
+}

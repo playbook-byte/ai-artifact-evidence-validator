@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "artifacts": [
+    {
+      "id": "dataset",
+      "kind": "dataset",
+      "path": "artifacts/dataset.txt",
+      "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+      "bytes": 27
+    },
+    {
+      "id": "evaluation",
+      "kind": "evaluation",
+      "content": "original synthetic evaluation",
+      "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+      "bytes": 29
+    }
+  ],
+  "links": [
+    {
+      "from": "evaluation",
+      "to": "dataset",
+      "relation": "evaluates"
+    }
+  ],
+  "metadata": {
+    "producer": "original-synthetic-fixture",
+    "purpose": "local-integrity-demonstration"
+  }
+}

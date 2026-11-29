@@ -1,9 +1,11 @@
 """Check inline UTF-8 artifact hashes and declared lineage references."""
+
 import hashlib
 import re
 
 
-def evaluate(payload):
+def evaluate_legacy(payload):
+    """Preserve the original inline artifact and endpoint-only profile."""
     artifacts = payload.get("artifacts")
     links = payload.get("links")
     if not isinstance(artifacts, list) or not artifacts or not isinstance(links, list):
@@ -27,10 +29,28 @@ def evaluate(payload):
             mismatches.append(identity)
     broken = []
     for index, link in enumerate(links):
-        if not isinstance(link, dict) or not isinstance(link.get("from"), str) or not isinstance(link.get("to"), str):
+        if (
+            not isinstance(link, dict)
+            or not isinstance(link.get("from"), str)
+            or not isinstance(link.get("to"), str)
+        ):
             raise ValueError("each link requires string from and to identifiers")
         if link["from"] not in ids or link["to"] not in ids:
             broken.append(index)
-    return {"profile": "inline-artifact-lineage-v1", "passed": not mismatches and not broken,
-            "artifacts": len(artifacts), "hash_mismatch_ids": mismatches,
-            "broken_link_indexes": broken, "signature_verification": "pending"}
+    return {
+        "profile": "inline-artifact-lineage-v1",
+        "passed": not mismatches and not broken,
+        "artifacts": len(artifacts),
+        "hash_mismatch_ids": mismatches,
+        "broken_link_indexes": broken,
+        "signature_verification": "pending",
+    }
+
+
+def evaluate(payload: dict, *, root=None) -> dict:
+    """Dispatch explicit local manifests while retaining unversioned fixtures."""
+    if "schema_version" in payload:
+        from .manifest import evaluate_manifest
+
+        return evaluate_manifest(payload, root)
+    return evaluate_legacy(payload)

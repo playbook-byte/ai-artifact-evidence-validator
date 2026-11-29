@@ -6,7 +6,7 @@ Verify inline artifact hashes and the endpoints of declared evidence links.
 
 ## What works today
 
-Inline artifact hashing, unique-ID/reference checks, tamper/dangling-link cases and JSON CLI.
+Versioned inline/filesystem manifests, bounded root-confined reads, hash/length checks, directed lineage-cycle detection and deterministic canonical metadata. The original inline profile remains supported.
 
 This development checkpoint provides a local input-to-report workflow, original fixtures, positive and negative regressions, package installation and CI. Python 3.10+ is required. The runtime uses the Python standard library.
 
@@ -115,7 +115,7 @@ The CI matrix runs Python 3.10 and 3.12, the regression suite, source example an
 
 ## Supported scope and next milestones
 
-The profile checks inline UTF-8 hashes and lineage endpoints. Filesystem bundles, official attestation formats, signatures and signer trust remain future work.
+Version 2 supports root-confined filesystem and inline UTF-8 artifacts, content bounds, lineage cycles and canonical integrity metadata. Official attestation formats, signatures and signer trust remain unsupported.
 
 | Milestone | Declared scope |
 | --- | --- |
@@ -125,7 +125,7 @@ The profile checks inline UTF-8 hashes and lineage endpoints. Filesystem bundles
 | Day 4 | Fifty original complete/broken bundles, tampering, traversal, missing metadata and unsupported-signature cases. Report exact error categories. |
 | Day 5 | End-to-end local bundle validation walkthrough, verification matrix, clean package install and release candidate. Report any signature mode that remains unsupported. |
 
-The later rows describe planned work. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Day 1 and Day 2 local workflows are implemented; Day 3 onward remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
@@ -141,3 +141,52 @@ The entry source, examples and diagram were newly authored for this project. The
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+## Day 2 manifest and file workflow
+
+```bash
+ai-artifact-evidence-validator --input examples/day2.json
+ai-artifact-evidence-validator --input examples/day2.json --root examples
+python -m pip install -r requirements-dev.txt
+python -m ruff format --check .
+python -m ruff check .
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+The version 2 manifest requires `schema_version: 2`, `artifacts`, `links` and
+`metadata`. Artifacts require unique `id`, `kind`, lowercase `sha256`, exact
+UTF-8 `bytes`, and exactly one `content` or root-relative `path`. Supported kinds
+are `dataset`, `prompt`, `model_config`, `evaluation` and `report`. Links require
+`from`, `to` and `relation` (`uses`, `derived_from`, `evaluates`). Metadata permits
+only bounded `producer` and `purpose` strings. Unknown fields/versions and
+duplicate artifact IDs or identical edges are rejected, not silently ignored.
+
+At most 128 artifacts, 1,024 links, 64 KiB per artifact and 1 MiB total content
+are supported. File reads use descriptor-relative no-follow traversal and reject
+absolute/Windows paths, parent/dot/empty components, symlinks, hard links, special
+files, invalid UTF-8 and oversized data. File mode requires a caller-selected
+root; the CLI defaults to the manifest directory. Inline-only v2 evaluation
+does not require filesystem access. Unsupported no-follow platforms are refused.
+The selected root and its ancestors must be trusted. This is not a sandbox
+against an attacker rewriting trusted regular files.
+
+Hash and byte-length mismatches, missing edge endpoints and directed/self cycles
+are completed failed evaluations (exit 1). Invalid schema/path/I/O is exit 2.
+Graph traversal is iterative and accounts for multiple relation types without
+counting a single dependency twice. The output cannot overwrite the manifest
+or any referenced file artifact.
+
+Canonical metadata sorts artifacts by ID, links by endpoint/relation and object
+keys lexically. Compact finite JSON is encoded as UTF-8. The canonical digest
+is independent of host root, artifact input order and metadata key order; it
+represents declared metadata, while `artifact_receipts` contain independently
+computed hashes/lengths. Paths, payload values and metadata values are absent
+from reports; metadata itself is represented by a digest. Integrity hashes do
+not establish authenticity, confidentiality, provenance truth or signer trust.
+`signature_verification` is explicitly `unsupported`.
+
+The [original mixed-source manifest](examples/day2.json) and
+[observed report](examples/day2.expected.json) are reproducible locally. Tests
+cover tampering, source exclusivity, traversal, symlinks, size/UTF-8 limits,
+cycles, dangling edges and canonical order. CLI JSON is capped at 2 MiB.
+Official in-toto/Croissant adapters and signature verification remain planned.

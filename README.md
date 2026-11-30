@@ -115,7 +115,7 @@ The CI matrix runs Python 3.10 and 3.12, the regression suite, source example an
 
 ## Supported scope and next milestones
 
-Version 2 supports root-confined filesystem and inline UTF-8 artifacts, content bounds, lineage cycles and canonical integrity metadata. Official attestation formats, signatures and signer trust remain unsupported.
+Version 2 supports root-confined filesystem and inline UTF-8 artifacts, content bounds, lineage cycles and canonical integrity metadata. Day 3 adds pinned in-toto Statement v1 and Croissant 1.0 file-reference subsets. Full upstream validation, signatures and signer trust remain unsupported.
 
 | Milestone | Declared scope |
 | --- | --- |
@@ -125,7 +125,7 @@ Version 2 supports root-confined filesystem and inline UTF-8 artifacts, content 
 | Day 4 | Fifty original complete/broken bundles, tampering, traversal, missing metadata and unsupported-signature cases. Report exact error categories. |
 | Day 5 | End-to-end local bundle validation walkthrough, verification matrix, clean package install and release candidate. Report any signature mode that remains unsupported. |
 
-Day 1 and Day 2 local workflows are implemented; Day 3 onward remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Days 1–3 are implemented within the pinned profiles documented below. Days 4–5 remain planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
@@ -189,7 +189,7 @@ The [original mixed-source manifest](examples/day2.json) and
 [observed report](examples/day2.expected.json) are reproducible locally. Tests
 cover tampering, source exclusivity, traversal, symlinks, size/UTF-8 limits,
 cycles, dangling edges and canonical order. CLI JSON is capped at 2 MiB.
-Official in-toto/Croissant adapters and signature verification remain planned.
+Day 3 reference adapters are documented below. Signature verification and full upstream schema validation remain unsupported.
 
 ## Day 3 — in-toto and Croissant reference adapters
 

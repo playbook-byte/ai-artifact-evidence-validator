@@ -49,6 +49,10 @@ def evaluate_legacy(payload):
 
 def evaluate(payload: dict, *, root=None) -> dict:
     """Dispatch explicit local manifests while retaining unversioned fixtures."""
+    if "adapter_profile" in payload:
+        from .adapters import evaluate_reference
+
+        return evaluate_reference(payload, root)
     if "schema_version" in payload:
         from .manifest import evaluate_manifest
 

@@ -61,7 +61,8 @@ def main():
         report = evaluate(payload, root=args.root or args.input.parent)
         if args.output and payload.get("schema_version") == 2:
             root = args.root or args.input.parent
-            for artifact in payload.get("artifacts", []):
+            protected = list(payload.get("artifacts", [])) + list(payload.get("bindings", []))
+            for artifact in protected:
                 if (
                     "path" in artifact
                     and (root / artifact["path"]).resolve() == args.output.resolve()

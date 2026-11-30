@@ -36,3 +36,7 @@ should explain the supported profile and security invariants in docstrings.
 Version 2 dispatch is explicit; preserve unversioned Day 1 compatibility.
 Input JSON is limited to 2 MiB and malformed/over-deep inputs retain exit code 2.
 Keep live integrations out of offline profiles. Do not publish .planning or local receipts.
+
+## Day 3 reference profiles
+
+Preserve independent local-byte verification, complete explicit bindings, exact context pins and unsupported-field receipts. Never fetch contentUrl, predicateType or JSON-LD contexts. Output must not overwrite a bound input. Do not conflate content integrity with signature or full Croissant validation.

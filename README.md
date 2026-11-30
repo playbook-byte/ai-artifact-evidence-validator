@@ -190,3 +190,7 @@ The [original mixed-source manifest](examples/day2.json) and
 cover tampering, source exclusivity, traversal, symlinks, size/UTF-8 limits,
 cycles, dangling edges and canonical order. CLI JSON is capped at 2 MiB.
 Official in-toto/Croissant adapters and signature verification remain planned.
+
+## Day 3 — in-toto and Croissant reference adapters
+
+Run `ai-artifact-evidence-validator --input examples/day3-intoto.json` or `examples/day3-croissant.json`. [Schema pins, verified fields and explicit trust limits](docs/adapter-profiles.md) describe supported integrity checks. Signature and predicate claims are not verified.

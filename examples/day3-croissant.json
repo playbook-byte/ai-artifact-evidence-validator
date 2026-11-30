@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "adapter_profile": "croissant-1.0-file-references-v1",
+  "dataset": {
+    "@context": {
+      "@vocab": "https://schema.org/",
+      "cr": "http://mlcommons.org/croissant/",
+      "conformsTo": "http://purl.org/dc/terms/conformsTo"
+    },
+    "@type": "Dataset",
+    "conformsTo": "http://mlcommons.org/croissant/1.0",
+    "name": "Original synthetic dataset",
+    "description": "Offline reference integrity fixture",
+    "license": "https://spdx.org/licenses/Apache-2.0.html",
+    "distribution": [
+      {
+        "@type": "cr:FileObject",
+        "@id": "dataset-file",
+        "contentUrl": "artifacts/dataset.txt",
+        "encodingFormat": "text/plain",
+        "contentSize": "27 B",
+        "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+      }
+    ],
+    "recordSet": [
+      {
+        "@type": "cr:RecordSet",
+        "@id": "synthetic-records",
+        "field": [
+          {
+            "@type": "cr:Field",
+            "@id": "synthetic-records/value",
+            "dataType": "https://schema.org/Text",
+            "source": {
+              "fileObject": {
+                "@id": "dataset-file"
+              },
+              "extract": {
+                "column": "value"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "file_object_id": "dataset-file",
+      "path": "artifacts/dataset.txt"
+    }
+  ]
+}

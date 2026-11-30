@@ -1,0 +1,41 @@
+{
+  "adapter_profile": "croissant-1.0-file-references-v1",
+  "artifact_receipts": [
+    {
+      "actual_bytes": 27,
+      "actual_sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+      "digest_match": true,
+      "length_match": true,
+      "source_index": 0
+    }
+  ],
+  "jsonld_processing": "fixed-local-context-only",
+  "network_requests": 0,
+  "passed": true,
+  "profile": "artifact-reference-integrity-v1",
+  "reference_receipts": [
+    {
+      "field_index": 0,
+      "recordset_index": 0,
+      "resolved": true
+    }
+  ],
+  "references_valid": true,
+  "signature_verification": "unsupported",
+  "source_sha256": "e7806524cd0224ffa89837a8eabd082aa03c02d2fc927b3a562870351746ae24",
+  "unsupported_fields": [],
+  "unverified_fields": [
+    "record_values",
+    "column_existence",
+    "license_rights",
+    "remote_content",
+    "full_JSON-LD_semantics"
+  ],
+  "verified_fields": [
+    "conformsTo",
+    "fixed_context",
+    "FileObject_sha256_against_local_bytes",
+    "contentSize",
+    "Field_source_FileObject_reference"
+  ]
+}

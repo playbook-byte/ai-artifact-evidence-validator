@@ -1,0 +1,15 @@
+{
+  "in_toto": {
+    "schema_uri": "https://in-toto.io/Statement/v1",
+    "reviewed_revision": "50bf01716982189898823e90586075f37cd9bb7d",
+    "source": "https://github.com/in-toto/attestation/blob/50bf01716982189898823e90586075f37cd9bb7d/spec/v1/statement.md"
+  },
+  "croissant": {
+    "schema_version": "1.0",
+    "published": "2024-03-01",
+    "reviewed_revision": "5be19989e9aa82ec14f29e93db817f678ab93d03",
+    "source": "https://docs.mlcommons.org/croissant/docs/croissant-spec.html"
+  },
+  "local_profile_revision": 1,
+  "fixtures": "original synthetic; not copied from upstream"
+}

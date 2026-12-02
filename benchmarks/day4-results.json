@@ -1,0 +1,981 @@
+{
+  "by_category": {
+    "ambiguous_content_source": {
+      "cases": 1,
+      "matched": 1
+    },
+    "boolean_byte_length": {
+      "cases": 1,
+      "matched": 1
+    },
+    "boolean_version": {
+      "cases": 1,
+      "matched": 1
+    },
+    "broken_lineage_reference": {
+      "cases": 1,
+      "matched": 1
+    },
+    "canonical_order_control": {
+      "cases": 1,
+      "matched": 1
+    },
+    "complete_croissant": {
+      "cases": 1,
+      "matched": 1
+    },
+    "complete_manifest": {
+      "cases": 1,
+      "matched": 1
+    },
+    "complete_statement": {
+      "cases": 1,
+      "matched": 1
+    },
+    "context_override": {
+      "cases": 1,
+      "matched": 1
+    },
+    "croissant_broken_reference": {
+      "cases": 1,
+      "matched": 1
+    },
+    "croissant_digest_tamper": {
+      "cases": 1,
+      "matched": 1
+    },
+    "croissant_length_tamper": {
+      "cases": 1,
+      "matched": 1
+    },
+    "digest_tamper": {
+      "cases": 2,
+      "matched": 2
+    },
+    "duplicate_distribution_id": {
+      "cases": 1,
+      "matched": 1
+    },
+    "empty_manifest": {
+      "cases": 1,
+      "matched": 1
+    },
+    "explicit_local_binding": {
+      "cases": 1,
+      "matched": 1
+    },
+    "files_without_recordset": {
+      "cases": 1,
+      "matched": 1
+    },
+    "independent_artifacts": {
+      "cases": 1,
+      "matched": 1
+    },
+    "invalid_metadata_type": {
+      "cases": 1,
+      "matched": 1
+    },
+    "length_tamper": {
+      "cases": 1,
+      "matched": 1
+    },
+    "lineage_cycle": {
+      "cases": 1,
+      "matched": 1
+    },
+    "lineage_self_cycle": {
+      "cases": 1,
+      "matched": 1
+    },
+    "malformed_digest": {
+      "cases": 3,
+      "matched": 3
+    },
+    "metadata_control": {
+      "cases": 1,
+      "matched": 1
+    },
+    "missing_file": {
+      "cases": 3,
+      "matched": 3
+    },
+    "missing_manifest_field": {
+      "cases": 3,
+      "matched": 3
+    },
+    "missing_subject_digest": {
+      "cases": 1,
+      "matched": 1
+    },
+    "null_content_source": {
+      "cases": 1,
+      "matched": 1
+    },
+    "optional_statement_fields": {
+      "cases": 1,
+      "matched": 1
+    },
+    "path_traversal": {
+      "cases": 3,
+      "matched": 3
+    },
+    "remote_context": {
+      "cases": 1,
+      "matched": 1
+    },
+    "statement_digest_tamper": {
+      "cases": 1,
+      "matched": 1
+    },
+    "unicode_byte_length": {
+      "cases": 1,
+      "matched": 1
+    },
+    "unknown_file_metadata": {
+      "cases": 1,
+      "matched": 1
+    },
+    "unsupported_dataset_signature": {
+      "cases": 1,
+      "matched": 1
+    },
+    "unsupported_descriptor": {
+      "cases": 1,
+      "matched": 1
+    },
+    "unsupported_digest_algorithm": {
+      "cases": 1,
+      "matched": 1
+    },
+    "unsupported_kind": {
+      "cases": 1,
+      "matched": 1
+    },
+    "unsupported_signature": {
+      "cases": 1,
+      "matched": 1
+    },
+    "wrong_predicate_type": {
+      "cases": 1,
+      "matched": 1
+    },
+    "wrong_statement_version": {
+      "cases": 1,
+      "matched": 1
+    }
+  },
+  "cases": 50,
+  "completed_failure_categories": {
+    "broken_reference": 2,
+    "digest_mismatch": 4,
+    "length_mismatch": 2,
+    "lineage_cycle": 2,
+    "unsupported_claim_or_field": 5
+  },
+  "corpus_sha256": "a43fc08ad9b480f60fd012af35ccb777c9aef013d42e649c0c53d07f18f16162",
+  "digest_only_baseline": {
+    "correct_status": 14,
+    "limitation": "ignores lengths, lineage, references, unsupported claims and signer trust",
+    "parseable_bundles": 25
+  },
+  "expected_status_counts": {
+    "fail": 15,
+    "invalid": 25,
+    "pass": 10
+  },
+  "false_accepts": 0,
+  "false_rejects": 0,
+  "fixture_provenance": "caller-supplied-labelled-corpus",
+  "latency_ns": {
+    "max": 23265198,
+    "measurement": "single process per-case evaluator wall time; includes selected local file I/O",
+    "min": 39845,
+    "p50": 248167,
+    "p95": 644006,
+    "samples": 50
+  },
+  "live_provider_requests": 0,
+  "matched_cases": 50,
+  "measurement_environment": {
+    "implementation": "CPython",
+    "platform": "linux",
+    "python": "3.10.12"
+  },
+  "mismatched_cases": 0,
+  "observed_status_counts": {
+    "fail": 15,
+    "invalid": 25,
+    "pass": 10
+  },
+  "passed": true,
+  "profile": "day4-labelled-corpus-v1",
+  "results": [
+    {
+      "category": "complete_manifest",
+      "checks_passed": true,
+      "elapsed_ns": 23265198,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "artifact-01",
+      "input_sha256": "2a17e4c49ed43596e395faa2c1e9a84c4d1bddd372850d8827983ec2502e4548",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 1
+    },
+    {
+      "category": "canonical_order_control",
+      "checks_passed": true,
+      "elapsed_ns": 511082,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "artifact-02",
+      "input_sha256": "ff3d982c2bfdcc4916689fce2ec4013484461ccba49dbea8a27410f3e71493a3",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "metadata_control",
+      "checks_passed": true,
+      "elapsed_ns": 404693,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "artifact-03",
+      "input_sha256": "4e4eac0674e4fb145daac4ef7237b80242ea2ebc0ee65fd9c6d5fd02ead33fb9",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "independent_artifacts",
+      "checks_passed": true,
+      "elapsed_ns": 344445,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "artifact-04",
+      "input_sha256": "5c003ef71ac8e300c5a8b7d3a940e35e6a019859df1dbc60b2c6e268a479ff22",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "unicode_byte_length",
+      "checks_passed": true,
+      "elapsed_ns": 382200,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "artifact-05",
+      "input_sha256": "7ac80ecee201c4211141fd1f197d6532715022422e4983005ad5d00d9a7150d5",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "complete_statement",
+      "checks_passed": true,
+      "elapsed_ns": 1351232,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "artifact-06",
+      "input_sha256": "b269bda92e894b17185040784928d4c8d591babbf5d3aa33c16ae86dc938ebda",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 1
+    },
+    {
+      "category": "optional_statement_fields",
+      "checks_passed": true,
+      "elapsed_ns": 252538,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "artifact-07",
+      "input_sha256": "266a4794d4e2b7ffaa992676e3b04da96bce72dd19aaf5f7ae80d45cc0aa48fe",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "complete_croissant",
+      "checks_passed": true,
+      "elapsed_ns": 644006,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "artifact-08",
+      "input_sha256": "fbdf40879c1d239fe76590dd716935eaaab08e468ea81d35d3e97e1476788890",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "files_without_recordset",
+      "checks_passed": true,
+      "elapsed_ns": 248167,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "artifact-09",
+      "input_sha256": "a46af037e01e85fe1dab1bdba7b6848e4c7a664278120762275d691bab5b40e7",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "explicit_local_binding",
+      "checks_passed": true,
+      "elapsed_ns": 351854,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "artifact-10",
+      "input_sha256": "854f71c14e4b32c40346d0c5f3bde65428b9f63c7ee3e1e994835b762bb82a3b",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 1
+    },
+    {
+      "category": "digest_tamper",
+      "checks_passed": true,
+      "elapsed_ns": 439515,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-11",
+      "input_sha256": "cdf245e591fab76c7143acf308a1016414e457b8a89bc95d319918504867978f",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "digest_tamper",
+      "checks_passed": true,
+      "elapsed_ns": 389804,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-12",
+      "input_sha256": "fe04a8e9eb11998308c09d5c79b8eecffefdf07fb7d2bf987309df469b962b5d",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "length_tamper",
+      "checks_passed": true,
+      "elapsed_ns": 318028,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-13",
+      "input_sha256": "05728bd27c4738c9f0815adc693ff08cdccc8c1a52fa902fa14aba7819b3ea46",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "broken_lineage_reference",
+      "checks_passed": true,
+      "elapsed_ns": 319340,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-14",
+      "input_sha256": "a4f7ccf5d04c4d5d76e2791cdeaa2ab678b8762b9bac63fc72d8f36ee0cef692",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "lineage_cycle",
+      "checks_passed": true,
+      "elapsed_ns": 358016,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-15",
+      "input_sha256": "f373d748ba86b4daf0f33d7d4bb25739c3c096c874c83778de3ddd05ba2d93b3",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "lineage_self_cycle",
+      "checks_passed": true,
+      "elapsed_ns": 281294,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-16",
+      "input_sha256": "965daccf635ce069dfcd62e0b9637ab821b3cf1afe63875080e4b0f28e470f0a",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "statement_digest_tamper",
+      "checks_passed": true,
+      "elapsed_ns": 290675,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-17",
+      "input_sha256": "a14d3e12b519a6550759c7ccd3bf3a9e1623ed14e2221a635f6c043a14733b2a",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "unsupported_digest_algorithm",
+      "checks_passed": true,
+      "elapsed_ns": 263963,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-18",
+      "input_sha256": "4c8162e43a6f85d69e83e2d51526d04a89479d29d715e15620a80d8284fe51b7",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "unsupported_signature",
+      "checks_passed": true,
+      "elapsed_ns": 281083,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-19",
+      "input_sha256": "503056e4682dbc9b6de0b0e26e2b86d043d3d980c970c0163f79da1152d14df8",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "unsupported_descriptor",
+      "checks_passed": true,
+      "elapsed_ns": 288668,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-20",
+      "input_sha256": "cce0708e7d15658b7260ef22e561c2a4d74f2cb88797efd3cfd8a4b0daa1f8c6",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "croissant_digest_tamper",
+      "checks_passed": true,
+      "elapsed_ns": 316362,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-21",
+      "input_sha256": "4df5be9941439fdc4ac466ed800fed207d59adac49570662bd7df411397d6bb9",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "croissant_length_tamper",
+      "checks_passed": true,
+      "elapsed_ns": 361919,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-22",
+      "input_sha256": "ca9407332147b2907d5c4d3517adf4ff8beaf5d323808c9c88d0a5c4a5565b9b",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "croissant_broken_reference",
+      "checks_passed": true,
+      "elapsed_ns": 258866,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-23",
+      "input_sha256": "c36c6d5349b92fdfdbf628caa1387bfa9764f442e9000db49889ca45fff8c2ac",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "unknown_file_metadata",
+      "checks_passed": true,
+      "elapsed_ns": 344550,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-24",
+      "input_sha256": "68af997a9ccce73359f3043d4478c099e1292643199ef7898bac24b4a632f869",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 0
+    },
+    {
+      "category": "unsupported_dataset_signature",
+      "checks_passed": true,
+      "elapsed_ns": 323052,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "artifact-25",
+      "input_sha256": "47e627a49ddc8c8e190f3c20de9476ce5bd81838c947cf46091b22a7434b01db",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "path_traversal",
+      "checks_passed": true,
+      "elapsed_ns": 196909,
+      "error_category": "filesystem_boundary",
+      "expected_status": "invalid",
+      "id": "artifact-26",
+      "input_sha256": "496726df52f3fabb701b024783404856379548f577b728d3b41bf54c5ce0680b",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "path_traversal",
+      "checks_passed": true,
+      "elapsed_ns": 155531,
+      "error_category": "filesystem_boundary",
+      "expected_status": "invalid",
+      "id": "artifact-27",
+      "input_sha256": "92a5e2877c350324887d319cc3b93c8d6557dac62eea02a271ec0fd401486c24",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "path_traversal",
+      "checks_passed": true,
+      "elapsed_ns": 154551,
+      "error_category": "filesystem_boundary",
+      "expected_status": "invalid",
+      "id": "artifact-28",
+      "input_sha256": "8778251651c0901a91804f88126a42c7709fe17f676278c33ce1412f21bc780f",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "missing_file",
+      "checks_passed": true,
+      "elapsed_ns": 237810,
+      "error_category": "missing_file",
+      "expected_status": "invalid",
+      "id": "artifact-29",
+      "input_sha256": "13d7d253fdea8a6544a0e065c47781ac170b6f17919313a0e65cc6e65e1e1ddb",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "missing_file",
+      "checks_passed": true,
+      "elapsed_ns": 180918,
+      "error_category": "missing_file",
+      "expected_status": "invalid",
+      "id": "artifact-30",
+      "input_sha256": "60a3af25fc979fefeec03f2f4e3b75b0ced0dc0a8c3789a649cc86b057d7b4fc",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "missing_file",
+      "checks_passed": true,
+      "elapsed_ns": 177490,
+      "error_category": "missing_file",
+      "expected_status": "invalid",
+      "id": "artifact-31",
+      "input_sha256": "450ef119f2a2d37434af71cd93e9092293af2572439f00576cc44f586b9a19c6",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "missing_manifest_field",
+      "checks_passed": true,
+      "elapsed_ns": 50944,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-32",
+      "input_sha256": "aa29c66af9dfdeaf9e1c5e5a727cee7f97d73c3a699c3ca6ead4bd7a2b48db61",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "missing_manifest_field",
+      "checks_passed": true,
+      "elapsed_ns": 39845,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-33",
+      "input_sha256": "9dca396561f01c795730614c974c8a79b979d41b38001bd4ea95ca9e7fd9450c",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "missing_manifest_field",
+      "checks_passed": true,
+      "elapsed_ns": 40337,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-34",
+      "input_sha256": "1390778264d287f3e6cd7a124a26928b562d7a7a2aa6cc63bb735cd546fad7a3",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_digest",
+      "checks_passed": true,
+      "elapsed_ns": 86679,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-35",
+      "input_sha256": "7f111119c5567581579ffb0ce84a73e93e39a3328a8fae0fe6efc9e769c4c525",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_digest",
+      "checks_passed": true,
+      "elapsed_ns": 65168,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-36",
+      "input_sha256": "74773fc6621bd09327379ff2d4f0b66cf11cc82767c88257140fcdaed82f1c8d",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_digest",
+      "checks_passed": true,
+      "elapsed_ns": 62703,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-37",
+      "input_sha256": "81c4c20fd380a3722c5d9a40ade34c4575436a857eaca030fce52959a5a935d4",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "boolean_version",
+      "checks_passed": true,
+      "elapsed_ns": 41836,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-38",
+      "input_sha256": "8d2a06a348bf4989153fac3b2b1c3856f926a5bea75a1608d36557ce0f7c6a04",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "unsupported_kind",
+      "checks_passed": true,
+      "elapsed_ns": 48002,
+      "error_category": "duplicate_identity",
+      "expected_status": "invalid",
+      "id": "artifact-39",
+      "input_sha256": "2c2dca6ced428185683149bff52a34ec880ee8d40c3c01424f1b52347b59ac10",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "boolean_byte_length",
+      "checks_passed": true,
+      "elapsed_ns": 76167,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-40",
+      "input_sha256": "d0bee8f316083cbabf5735bc6d46c1cbb5fbe9cd503e993a73387b987f3b0ba1",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "ambiguous_content_source",
+      "checks_passed": true,
+      "elapsed_ns": 63305,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-41",
+      "input_sha256": "003b67c19584f23e79e4b38abf4393f551a89403e1c3210bd5235eb4eccfcc8c",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "null_content_source",
+      "checks_passed": true,
+      "elapsed_ns": 81024,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-42",
+      "input_sha256": "9fbbae131b77add8882c604a5f313a94df8efa72da72b409b25833554ecdebb7",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "invalid_metadata_type",
+      "checks_passed": true,
+      "elapsed_ns": 45881,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-43",
+      "input_sha256": "29eef6a243611726f5072b06381c2b51ef4e8d91a8e8efe3856c998b49ff5e75",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "wrong_statement_version",
+      "checks_passed": true,
+      "elapsed_ns": 124292,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-44",
+      "input_sha256": "5ae7ac1d778d2c635df22286780e49fc7aea99f95839cfd39711d4bee732ebd9",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "missing_subject_digest",
+      "checks_passed": true,
+      "elapsed_ns": 157363,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-45",
+      "input_sha256": "1ce30d6fa140295e27bea1ff51085922487084bd97c2c7f1cec1523a397f6b37",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "wrong_predicate_type",
+      "checks_passed": true,
+      "elapsed_ns": 179464,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-46",
+      "input_sha256": "5123c00fc8359e98c4eb79f72a91e16cd40132e9557104f8c3a476414cfb4ff8",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "remote_context",
+      "checks_passed": true,
+      "elapsed_ns": 172868,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-47",
+      "input_sha256": "2f8213718911c36bc861b2069412007f4de703fe2a5c88aca3ba74dc31d8fe77",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "context_override",
+      "checks_passed": true,
+      "elapsed_ns": 175923,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-48",
+      "input_sha256": "ca62c54ee66157022064b0d183ae51395a4111f40838e1783c60a06d87d2fb11",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "duplicate_distribution_id",
+      "checks_passed": true,
+      "elapsed_ns": 264033,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "artifact-49",
+      "input_sha256": "bfbc62ec4978dcb2e360200f85a36f0403ec65dd1484d6d050e99d9f43f8a5da",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "empty_manifest",
+      "checks_passed": true,
+      "elapsed_ns": 43810,
+      "error_category": "input_validation",
+      "expected_status": "invalid",
+      "id": "artifact-50",
+      "input_sha256": "76b983345a69a4a25cd2119be3ed8743626a49360375add8ff13b35189f8ebdd",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    }
+  ],
+  "signature_verification": "unsupported; never counted as verified",
+  "status_accuracy": 1.0,
+  "validation_error_categories": {
+    "duplicate_identity": 1,
+    "filesystem_boundary": 3,
+    "input_validation": 1,
+    "missing_file": 3,
+    "schema_invalid": 17
+  },
+  "verification_receipts": [
+    {
+      "failure_categories": [],
+      "id": "artifact-01",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [],
+      "id": "artifact-02",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [],
+      "id": "artifact-03",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [],
+      "id": "artifact-04",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [],
+      "id": "artifact-05",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [],
+      "id": "artifact-06",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [],
+      "id": "artifact-07",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [],
+      "id": "artifact-08",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [],
+      "id": "artifact-09",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [],
+      "id": "artifact-10",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "digest_mismatch"
+      ],
+      "id": "artifact-11",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "digest_mismatch"
+      ],
+      "id": "artifact-12",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "length_mismatch"
+      ],
+      "id": "artifact-13",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "broken_reference"
+      ],
+      "id": "artifact-14",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "lineage_cycle"
+      ],
+      "id": "artifact-15",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "lineage_cycle"
+      ],
+      "id": "artifact-16",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "digest_mismatch"
+      ],
+      "id": "artifact-17",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "unsupported_claim_or_field"
+      ],
+      "id": "artifact-18",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "unsupported_claim_or_field"
+      ],
+      "id": "artifact-19",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "unsupported_claim_or_field"
+      ],
+      "id": "artifact-20",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "digest_mismatch"
+      ],
+      "id": "artifact-21",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "length_mismatch"
+      ],
+      "id": "artifact-22",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "broken_reference"
+      ],
+      "id": "artifact-23",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "unsupported_claim_or_field"
+      ],
+      "id": "artifact-24",
+      "signature_verification": "unsupported"
+    },
+    {
+      "failure_categories": [
+        "unsupported_claim_or_field"
+      ],
+      "id": "artifact-25",
+      "signature_verification": "unsupported"
+    }
+  ]
+}

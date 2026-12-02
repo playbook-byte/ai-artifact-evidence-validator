@@ -40,3 +40,7 @@ Keep live integrations out of offline profiles. Do not publish .planning or loca
 ## Day 3 reference profiles
 
 Preserve independent local-byte verification, complete explicit bindings, exact context pins and unsupported-field receipts. Never fetch contentUrl, predicateType or JSON-LD contexts. Output must not overwrite a bound input. Do not conflate content integrity with signature or full Croissant validation.
+
+## Day 4 corpus integrity
+
+Keep fixture labels independent of evaluator output. A benchmark pass means all labelled statuses and report checks matched; expected negative/invalid cases are not successful domain evaluations. Preserve exact denominators, input hashes, baseline limitations and descriptive timing. Never tune labels to conceal a failed case or publish real private inputs. No live requests are authorized by an offline benchmark.

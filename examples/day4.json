@@ -1,0 +1,1989 @@
+{
+  "schema_version": 4,
+  "corpus_profile": "day4-labelled-corpus-v1",
+  "cases": [
+    {
+      "id": "artifact-01",
+      "category": "complete_manifest",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {
+        "/signature_verification": "unsupported"
+      }
+    },
+    {
+      "id": "artifact-02",
+      "category": "canonical_order_control",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          },
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-03",
+      "category": "metadata_control",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "day4-synthetic-author",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-04",
+      "category": "independent_artifacts",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-05",
+      "category": "unicode_byte_length",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic Unicode \u03bb",
+            "sha256": "ace193880125e2dd7cd521206c0295927accd0c6924d34265ded257678194d2d",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-06",
+      "category": "complete_statement",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "in-toto-statement-v1-local-sha256-v1",
+        "statement": {
+          "_type": "https://in-toto.io/Statement/v1",
+          "subject": [
+            {
+              "name": "synthetic-dataset",
+              "digest": {
+                "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+              }
+            }
+          ],
+          "predicateType": "https://example.invalid/playbook/synthetic-evaluation/v1",
+          "predicate": {
+            "source": "original-synthetic-fixture",
+            "evaluation": "recorded-only"
+          }
+        },
+        "bindings": [
+          {
+            "subject_index": 0,
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {
+        "/signature_verification": "unsupported"
+      }
+    },
+    {
+      "id": "artifact-07",
+      "category": "optional_statement_fields",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "in-toto-statement-v1-local-sha256-v1",
+        "statement": {
+          "_type": "https://in-toto.io/Statement/v1",
+          "subject": [
+            {
+              "digest": {
+                "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+              }
+            }
+          ],
+          "predicateType": "https://example.invalid/playbook/synthetic-evaluation/v1"
+        },
+        "bindings": [
+          {
+            "subject_index": 0,
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-08",
+      "category": "complete_croissant",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "croissant-1.0-file-references-v1",
+        "dataset": {
+          "@context": {
+            "@vocab": "https://schema.org/",
+            "cr": "http://mlcommons.org/croissant/",
+            "conformsTo": "http://purl.org/dc/terms/conformsTo"
+          },
+          "@type": "Dataset",
+          "conformsTo": "http://mlcommons.org/croissant/1.0",
+          "name": "Original synthetic dataset",
+          "description": "Offline reference integrity fixture",
+          "license": "https://spdx.org/licenses/Apache-2.0.html",
+          "distribution": [
+            {
+              "@type": "cr:FileObject",
+              "@id": "dataset-file",
+              "contentUrl": "artifacts/dataset.txt",
+              "encodingFormat": "text/plain",
+              "contentSize": "27 B",
+              "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+            }
+          ],
+          "recordSet": [
+            {
+              "@type": "cr:RecordSet",
+              "@id": "synthetic-records",
+              "field": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "synthetic-records/value",
+                  "dataType": "https://schema.org/Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "dataset-file"
+                    },
+                    "extract": {
+                      "column": "value"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bindings": [
+          {
+            "file_object_id": "dataset-file",
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-09",
+      "category": "files_without_recordset",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "croissant-1.0-file-references-v1",
+        "dataset": {
+          "@context": {
+            "@vocab": "https://schema.org/",
+            "cr": "http://mlcommons.org/croissant/",
+            "conformsTo": "http://purl.org/dc/terms/conformsTo"
+          },
+          "@type": "Dataset",
+          "conformsTo": "http://mlcommons.org/croissant/1.0",
+          "name": "Original synthetic dataset",
+          "description": "Offline reference integrity fixture",
+          "license": "https://spdx.org/licenses/Apache-2.0.html",
+          "distribution": [
+            {
+              "@type": "cr:FileObject",
+              "@id": "dataset-file",
+              "contentUrl": "artifacts/dataset.txt",
+              "encodingFormat": "text/plain",
+              "contentSize": "27 B",
+              "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+            }
+          ]
+        },
+        "bindings": [
+          {
+            "file_object_id": "dataset-file",
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-10",
+      "category": "explicit_local_binding",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "croissant-1.0-file-references-v1",
+        "dataset": {
+          "@context": {
+            "@vocab": "https://schema.org/",
+            "cr": "http://mlcommons.org/croissant/",
+            "conformsTo": "http://purl.org/dc/terms/conformsTo"
+          },
+          "@type": "Dataset",
+          "conformsTo": "http://mlcommons.org/croissant/1.0",
+          "name": "Original synthetic dataset",
+          "description": "Offline reference integrity fixture",
+          "license": "https://spdx.org/licenses/Apache-2.0.html",
+          "distribution": [
+            {
+              "@type": "cr:FileObject",
+              "@id": "dataset-file",
+              "contentUrl": "https://example.invalid/not-fetched-day4",
+              "encodingFormat": "text/plain",
+              "contentSize": "27 B",
+              "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+            }
+          ],
+          "recordSet": [
+            {
+              "@type": "cr:RecordSet",
+              "@id": "synthetic-records",
+              "field": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "synthetic-records/value",
+                  "dataType": "https://schema.org/Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "dataset-file"
+                    },
+                    "extract": {
+                      "column": "value"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bindings": [
+          {
+            "file_object_id": "dataset-file",
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {
+        "/network_requests": 0
+      }
+    },
+    {
+      "id": "artifact-11",
+      "category": "digest_tamper",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-12",
+      "category": "digest_tamper",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-13",
+      "category": "length_tamper",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 0
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-14",
+      "category": "broken_lineage_reference",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "missing",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-15",
+      "category": "lineage_cycle",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          },
+          {
+            "from": "dataset",
+            "to": "evaluation",
+            "relation": "uses"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-16",
+      "category": "lineage_self_cycle",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "dataset",
+            "to": "dataset",
+            "relation": "uses"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-17",
+      "category": "statement_digest_tamper",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "in-toto-statement-v1-local-sha256-v1",
+        "statement": {
+          "_type": "https://in-toto.io/Statement/v1",
+          "subject": [
+            {
+              "name": "synthetic-dataset",
+              "digest": {
+                "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+              }
+            }
+          ],
+          "predicateType": "https://example.invalid/playbook/synthetic-evaluation/v1",
+          "predicate": {
+            "source": "original-synthetic-fixture",
+            "evaluation": "recorded-only"
+          }
+        },
+        "bindings": [
+          {
+            "subject_index": 0,
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-18",
+      "category": "unsupported_digest_algorithm",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "in-toto-statement-v1-local-sha256-v1",
+        "statement": {
+          "_type": "https://in-toto.io/Statement/v1",
+          "subject": [
+            {
+              "name": "synthetic-dataset",
+              "digest": {
+                "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+                "sha512": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              }
+            }
+          ],
+          "predicateType": "https://example.invalid/playbook/synthetic-evaluation/v1",
+          "predicate": {
+            "source": "original-synthetic-fixture",
+            "evaluation": "recorded-only"
+          }
+        },
+        "bindings": [
+          {
+            "subject_index": 0,
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-19",
+      "category": "unsupported_signature",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "in-toto-statement-v1-local-sha256-v1",
+        "statement": {
+          "_type": "https://in-toto.io/Statement/v1",
+          "subject": [
+            {
+              "name": "synthetic-dataset",
+              "digest": {
+                "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+              }
+            }
+          ],
+          "predicateType": "https://example.invalid/playbook/synthetic-evaluation/v1",
+          "predicate": {
+            "source": "original-synthetic-fixture",
+            "evaluation": "recorded-only"
+          },
+          "signatures": [
+            {
+              "keyid": "synthetic",
+              "sig": "not-a-verified-signature"
+            }
+          ]
+        },
+        "bindings": [
+          {
+            "subject_index": 0,
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {
+        "/signature_verification": "unsupported"
+      }
+    },
+    {
+      "id": "artifact-20",
+      "category": "unsupported_descriptor",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "in-toto-statement-v1-local-sha256-v1",
+        "statement": {
+          "_type": "https://in-toto.io/Statement/v1",
+          "subject": [
+            {
+              "name": "synthetic-dataset",
+              "digest": {
+                "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+              },
+              "annotations": {
+                "synthetic": "unhandled"
+              }
+            }
+          ],
+          "predicateType": "https://example.invalid/playbook/synthetic-evaluation/v1",
+          "predicate": {
+            "source": "original-synthetic-fixture",
+            "evaluation": "recorded-only"
+          }
+        },
+        "bindings": [
+          {
+            "subject_index": 0,
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-21",
+      "category": "croissant_digest_tamper",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "croissant-1.0-file-references-v1",
+        "dataset": {
+          "@context": {
+            "@vocab": "https://schema.org/",
+            "cr": "http://mlcommons.org/croissant/",
+            "conformsTo": "http://purl.org/dc/terms/conformsTo"
+          },
+          "@type": "Dataset",
+          "conformsTo": "http://mlcommons.org/croissant/1.0",
+          "name": "Original synthetic dataset",
+          "description": "Offline reference integrity fixture",
+          "license": "https://spdx.org/licenses/Apache-2.0.html",
+          "distribution": [
+            {
+              "@type": "cr:FileObject",
+              "@id": "dataset-file",
+              "contentUrl": "artifacts/dataset.txt",
+              "encodingFormat": "text/plain",
+              "contentSize": "27 B",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "recordSet": [
+            {
+              "@type": "cr:RecordSet",
+              "@id": "synthetic-records",
+              "field": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "synthetic-records/value",
+                  "dataType": "https://schema.org/Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "dataset-file"
+                    },
+                    "extract": {
+                      "column": "value"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bindings": [
+          {
+            "file_object_id": "dataset-file",
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-22",
+      "category": "croissant_length_tamper",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "croissant-1.0-file-references-v1",
+        "dataset": {
+          "@context": {
+            "@vocab": "https://schema.org/",
+            "cr": "http://mlcommons.org/croissant/",
+            "conformsTo": "http://purl.org/dc/terms/conformsTo"
+          },
+          "@type": "Dataset",
+          "conformsTo": "http://mlcommons.org/croissant/1.0",
+          "name": "Original synthetic dataset",
+          "description": "Offline reference integrity fixture",
+          "license": "https://spdx.org/licenses/Apache-2.0.html",
+          "distribution": [
+            {
+              "@type": "cr:FileObject",
+              "@id": "dataset-file",
+              "contentUrl": "artifacts/dataset.txt",
+              "encodingFormat": "text/plain",
+              "contentSize": "0 B",
+              "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+            }
+          ],
+          "recordSet": [
+            {
+              "@type": "cr:RecordSet",
+              "@id": "synthetic-records",
+              "field": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "synthetic-records/value",
+                  "dataType": "https://schema.org/Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "dataset-file"
+                    },
+                    "extract": {
+                      "column": "value"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bindings": [
+          {
+            "file_object_id": "dataset-file",
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-23",
+      "category": "croissant_broken_reference",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "croissant-1.0-file-references-v1",
+        "dataset": {
+          "@context": {
+            "@vocab": "https://schema.org/",
+            "cr": "http://mlcommons.org/croissant/",
+            "conformsTo": "http://purl.org/dc/terms/conformsTo"
+          },
+          "@type": "Dataset",
+          "conformsTo": "http://mlcommons.org/croissant/1.0",
+          "name": "Original synthetic dataset",
+          "description": "Offline reference integrity fixture",
+          "license": "https://spdx.org/licenses/Apache-2.0.html",
+          "distribution": [
+            {
+              "@type": "cr:FileObject",
+              "@id": "dataset-file",
+              "contentUrl": "artifacts/dataset.txt",
+              "encodingFormat": "text/plain",
+              "contentSize": "27 B",
+              "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+            }
+          ],
+          "recordSet": [
+            {
+              "@type": "cr:RecordSet",
+              "@id": "synthetic-records",
+              "field": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "synthetic-records/value",
+                  "dataType": "https://schema.org/Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "missing"
+                    },
+                    "extract": {
+                      "column": "value"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bindings": [
+          {
+            "file_object_id": "dataset-file",
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-24",
+      "category": "unknown_file_metadata",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "croissant-1.0-file-references-v1",
+        "dataset": {
+          "@context": {
+            "@vocab": "https://schema.org/",
+            "cr": "http://mlcommons.org/croissant/",
+            "conformsTo": "http://purl.org/dc/terms/conformsTo"
+          },
+          "@type": "Dataset",
+          "conformsTo": "http://mlcommons.org/croissant/1.0",
+          "name": "Original synthetic dataset",
+          "description": "Offline reference integrity fixture",
+          "license": "https://spdx.org/licenses/Apache-2.0.html",
+          "distribution": [
+            {
+              "@type": "cr:FileObject",
+              "@id": "dataset-file",
+              "contentUrl": "artifacts/dataset.txt",
+              "encodingFormat": "text/plain",
+              "contentSize": "27 B",
+              "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+              "unhandledPrivateField": "SYNTHETIC_ARTIFACT_PRIVATE"
+            }
+          ],
+          "recordSet": [
+            {
+              "@type": "cr:RecordSet",
+              "@id": "synthetic-records",
+              "field": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "synthetic-records/value",
+                  "dataType": "https://schema.org/Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "dataset-file"
+                    },
+                    "extract": {
+                      "column": "value"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bindings": [
+          {
+            "file_object_id": "dataset-file",
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-25",
+      "category": "unsupported_dataset_signature",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "croissant-1.0-file-references-v1",
+        "dataset": {
+          "@context": {
+            "@vocab": "https://schema.org/",
+            "cr": "http://mlcommons.org/croissant/",
+            "conformsTo": "http://purl.org/dc/terms/conformsTo"
+          },
+          "@type": "Dataset",
+          "conformsTo": "http://mlcommons.org/croissant/1.0",
+          "name": "Original synthetic dataset",
+          "description": "Offline reference integrity fixture",
+          "license": "https://spdx.org/licenses/Apache-2.0.html",
+          "distribution": [
+            {
+              "@type": "cr:FileObject",
+              "@id": "dataset-file",
+              "contentUrl": "artifacts/dataset.txt",
+              "encodingFormat": "text/plain",
+              "contentSize": "27 B",
+              "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+            }
+          ],
+          "recordSet": [
+            {
+              "@type": "cr:RecordSet",
+              "@id": "synthetic-records",
+              "field": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "synthetic-records/value",
+                  "dataType": "https://schema.org/Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "dataset-file"
+                    },
+                    "extract": {
+                      "column": "value"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "signature": {
+            "algorithm": "unverified"
+          }
+        },
+        "bindings": [
+          {
+            "file_object_id": "dataset-file",
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {
+        "/signature_verification": "unsupported"
+      }
+    },
+    {
+      "id": "artifact-26",
+      "category": "path_traversal",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "../outside.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {},
+      "expected_error": "filesystem_boundary"
+    },
+    {
+      "id": "artifact-27",
+      "category": "path_traversal",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "/etc/passwd",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {},
+      "expected_error": "filesystem_boundary"
+    },
+    {
+      "id": "artifact-28",
+      "category": "path_traversal",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "C:\\outside",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {},
+      "expected_error": "filesystem_boundary"
+    },
+    {
+      "id": "artifact-29",
+      "category": "missing_file",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/missing-a.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {},
+      "expected_error": "missing_file"
+    },
+    {
+      "id": "artifact-30",
+      "category": "missing_file",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/missing-b.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {},
+      "expected_error": "missing_file"
+    },
+    {
+      "id": "artifact-31",
+      "category": "missing_file",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "absent/data.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {},
+      "expected_error": "missing_file"
+    },
+    {
+      "id": "artifact-32",
+      "category": "missing_manifest_field",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ]
+      },
+      "checks": {},
+      "expected_error": "schema_invalid"
+    },
+    {
+      "id": "artifact-33",
+      "category": "missing_manifest_field",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {},
+      "expected_error": "schema_invalid"
+    },
+    {
+      "id": "artifact-34",
+      "category": "missing_manifest_field",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {},
+      "expected_error": "schema_invalid"
+    },
+    {
+      "id": "artifact-35",
+      "category": "malformed_digest",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-36",
+      "category": "malformed_digest",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-37",
+      "category": "malformed_digest",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "not-a-digest",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-38",
+      "category": "boolean_version",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": false,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-39",
+      "category": "unsupported_kind",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "executable_plugin",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-40",
+      "category": "boolean_byte_length",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": true
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-41",
+      "category": "ambiguous_content_source",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27,
+            "content": "also-inline"
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-42",
+      "category": "null_content_source",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": null,
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-43",
+      "category": "invalid_metadata_type",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [
+          {
+            "id": "dataset",
+            "kind": "dataset",
+            "path": "artifacts/dataset.txt",
+            "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162",
+            "bytes": 27
+          },
+          {
+            "id": "evaluation",
+            "kind": "evaluation",
+            "content": "original synthetic evaluation",
+            "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862",
+            "bytes": 29
+          }
+        ],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": {
+            "object": "invalid"
+          },
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-44",
+      "category": "wrong_statement_version",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "in-toto-statement-v1-local-sha256-v1",
+        "statement": {
+          "_type": "https://in-toto.io/Statement/v0.1",
+          "subject": [
+            {
+              "name": "synthetic-dataset",
+              "digest": {
+                "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+              }
+            }
+          ],
+          "predicateType": "https://example.invalid/playbook/synthetic-evaluation/v1",
+          "predicate": {
+            "source": "original-synthetic-fixture",
+            "evaluation": "recorded-only"
+          }
+        },
+        "bindings": [
+          {
+            "subject_index": 0,
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-45",
+      "category": "missing_subject_digest",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "in-toto-statement-v1-local-sha256-v1",
+        "statement": {
+          "_type": "https://in-toto.io/Statement/v1",
+          "subject": [
+            {
+              "name": "synthetic-dataset"
+            }
+          ],
+          "predicateType": "https://example.invalid/playbook/synthetic-evaluation/v1",
+          "predicate": {
+            "source": "original-synthetic-fixture",
+            "evaluation": "recorded-only"
+          }
+        },
+        "bindings": [
+          {
+            "subject_index": 0,
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-46",
+      "category": "wrong_predicate_type",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "in-toto-statement-v1-local-sha256-v1",
+        "statement": {
+          "_type": "https://in-toto.io/Statement/v1",
+          "subject": [
+            {
+              "name": "synthetic-dataset",
+              "digest": {
+                "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+              }
+            }
+          ],
+          "predicateType": "https://example.invalid/playbook/synthetic-evaluation/v1",
+          "predicate": []
+        },
+        "bindings": [
+          {
+            "subject_index": 0,
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-47",
+      "category": "remote_context",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "croissant-1.0-file-references-v1",
+        "dataset": {
+          "@context": "https://example.invalid/remote-context",
+          "@type": "Dataset",
+          "conformsTo": "http://mlcommons.org/croissant/1.0",
+          "name": "Original synthetic dataset",
+          "description": "Offline reference integrity fixture",
+          "license": "https://spdx.org/licenses/Apache-2.0.html",
+          "distribution": [
+            {
+              "@type": "cr:FileObject",
+              "@id": "dataset-file",
+              "contentUrl": "artifacts/dataset.txt",
+              "encodingFormat": "text/plain",
+              "contentSize": "27 B",
+              "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+            }
+          ],
+          "recordSet": [
+            {
+              "@type": "cr:RecordSet",
+              "@id": "synthetic-records",
+              "field": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "synthetic-records/value",
+                  "dataType": "https://schema.org/Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "dataset-file"
+                    },
+                    "extract": {
+                      "column": "value"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bindings": [
+          {
+            "file_object_id": "dataset-file",
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-48",
+      "category": "context_override",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "croissant-1.0-file-references-v1",
+        "dataset": {
+          "@context": {
+            "@vocab": "https://schema.org/",
+            "cr": "http://mlcommons.org/croissant/",
+            "conformsTo": "http://purl.org/dc/terms/conformsTo",
+            "sha256": "https://example.invalid/override"
+          },
+          "@type": "Dataset",
+          "conformsTo": "http://mlcommons.org/croissant/1.0",
+          "name": "Original synthetic dataset",
+          "description": "Offline reference integrity fixture",
+          "license": "https://spdx.org/licenses/Apache-2.0.html",
+          "distribution": [
+            {
+              "@type": "cr:FileObject",
+              "@id": "dataset-file",
+              "contentUrl": "artifacts/dataset.txt",
+              "encodingFormat": "text/plain",
+              "contentSize": "27 B",
+              "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+            }
+          ],
+          "recordSet": [
+            {
+              "@type": "cr:RecordSet",
+              "@id": "synthetic-records",
+              "field": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "synthetic-records/value",
+                  "dataType": "https://schema.org/Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "dataset-file"
+                    },
+                    "extract": {
+                      "column": "value"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bindings": [
+          {
+            "file_object_id": "dataset-file",
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-49",
+      "category": "duplicate_distribution_id",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "adapter_profile": "croissant-1.0-file-references-v1",
+        "dataset": {
+          "@context": {
+            "@vocab": "https://schema.org/",
+            "cr": "http://mlcommons.org/croissant/",
+            "conformsTo": "http://purl.org/dc/terms/conformsTo"
+          },
+          "@type": "Dataset",
+          "conformsTo": "http://mlcommons.org/croissant/1.0",
+          "name": "Original synthetic dataset",
+          "description": "Offline reference integrity fixture",
+          "license": "https://spdx.org/licenses/Apache-2.0.html",
+          "distribution": [
+            {
+              "@type": "cr:FileObject",
+              "@id": "dataset-file",
+              "contentUrl": "artifacts/dataset.txt",
+              "encodingFormat": "text/plain",
+              "contentSize": "27 B",
+              "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+            },
+            {
+              "@type": "cr:FileObject",
+              "@id": "dataset-file",
+              "contentUrl": "artifacts/dataset.txt",
+              "encodingFormat": "text/plain",
+              "contentSize": "27 B",
+              "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+            }
+          ],
+          "recordSet": [
+            {
+              "@type": "cr:RecordSet",
+              "@id": "synthetic-records",
+              "field": [
+                {
+                  "@type": "cr:Field",
+                  "@id": "synthetic-records/value",
+                  "dataType": "https://schema.org/Text",
+                  "source": {
+                    "fileObject": {
+                      "@id": "dataset-file"
+                    },
+                    "extract": {
+                      "column": "value"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bindings": [
+          {
+            "file_object_id": "dataset-file",
+            "path": "artifacts/dataset.txt"
+          }
+        ]
+      },
+      "checks": {}
+    },
+    {
+      "id": "artifact-50",
+      "category": "empty_manifest",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "artifacts": [],
+        "links": [
+          {
+            "from": "evaluation",
+            "to": "dataset",
+            "relation": "evaluates"
+          }
+        ],
+        "metadata": {
+          "producer": "original-synthetic-fixture",
+          "purpose": "local-integrity-demonstration"
+        }
+      },
+      "checks": {}
+    }
+  ]
+}

@@ -125,7 +125,7 @@ Version 2 supports root-confined filesystem and inline UTF-8 artifacts, content 
 | Day 4 | Fifty original complete/broken bundles, tampering, traversal, missing metadata and unsupported-signature cases. Report exact error categories. |
 | Day 5 | End-to-end local bundle validation walkthrough, verification matrix, clean package install and release candidate. Report any signature mode that remains unsupported. |
 
-Days 1–3 are implemented within the pinned profiles documented below. Days 4–5 remain planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Days 1–4 are implemented within the pinned profiles documented below. Day 5 release work remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
@@ -194,3 +194,9 @@ Day 3 reference adapters are documented below. Signature verification and full u
 ## Day 3 — in-toto and Croissant reference adapters
 
 Run `ai-artifact-evidence-validator --input examples/day3-intoto.json` or `examples/day3-croissant.json`. [Schema pins, verified fields and explicit trust limits](docs/adapter-profiles.md) describe supported integrity checks. Signature and predicate claims are not verified.
+
+## Day 4 — labelled corpus and measured results
+
+Run `ai-artifact-evidence-validator --input examples/day4.json` for the deterministic corpus report. 50 labelled suite cases matched their status and report checks in the observed run. Read [method, baseline, denominators and limitations](docs/day4-benchmarks.md), [sanitized corpus](examples/day4.json), [deterministic expected report](examples/day4.expected.json) and [measured local results](benchmarks/day4-results.json).
+
+`PYTHONPATH=src python tools/run_benchmark.py --timing` reproduces descriptive per-case latency. A corpus pass includes correctly rejected negative/invalid cases; it does not mean every underlying operation succeeded. Inputs are original synthetic fixtures. No live-provider probes or production-performance claims are included.

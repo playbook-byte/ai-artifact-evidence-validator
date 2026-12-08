@@ -1,0 +1,53 @@
+{
+  "artifact_receipts": [
+    {
+      "bytes": 27,
+      "id": "dataset",
+      "kind": "dataset",
+      "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+    },
+    {
+      "bytes": 29,
+      "id": "evaluation",
+      "kind": "evaluation",
+      "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862"
+    }
+  ],
+  "artifacts": 2,
+  "broken_link_indexes": [],
+  "canonical_metadata": {
+    "artifacts": [
+      {
+        "bytes": 27,
+        "id": "dataset",
+        "kind": "dataset",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "bytes": 29,
+        "id": "evaluation",
+        "kind": "evaluation",
+        "sha256": "ba4b65b6f545de3c9e8fa9db6623036d2e9712628a1e15dabf06895555adc862"
+      }
+    ],
+    "links": [
+      {
+        "from": "evaluation",
+        "relation": "evaluates",
+        "to": "dataset"
+      }
+    ],
+    "metadata_sha256": "818c06b1cd416d1780018d0fedfb98b08e3d1e089cfccbe04eca7a7550bc2b15",
+    "schema_version": 2
+  },
+  "canonical_metadata_sha256": "996245714160511de0d33db16d13a2b9149e17ea3fd88bc438c1d1775d8d39a9",
+  "cycle_detected": false,
+  "hash_mismatch_ids": [
+    "dataset"
+  ],
+  "length_mismatch_ids": [],
+  "passed": false,
+  "profile": "artifact-manifest-v2",
+  "signature_verification": "unsupported",
+  "total_bytes": 56
+}

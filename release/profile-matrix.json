@@ -1,0 +1,54 @@
+{
+  "release_version": "0.5.0rc1",
+  "package": "ai_artifact_evidence",
+  "console_script": "ai-artifact-evidence-validator",
+  "python": {
+    "minimum": "3.10",
+    "ci": [
+      "3.10",
+      "3.12"
+    ]
+  },
+  "profiles": [
+    {
+      "selector": "unversioned",
+      "scope": "inline UTF-8 hashes and endpoint references"
+    },
+    {
+      "selector": "schema_version=2",
+      "scope": "bounded root-confined files/inline content, byte lengths and lineage DAG"
+    },
+    {
+      "selector": "in-toto-statement-v1-local-sha256-v1",
+      "schema_uri": "https://in-toto.io/Statement/v1",
+      "supported": "selected local subject SHA-256",
+      "unverified": [
+        "predicate claims",
+        "signature",
+        "signer trust"
+      ]
+    },
+    {
+      "selector": "croissant-1.0-file-references-v1",
+      "schema_version": "1.0",
+      "supported": "fixed local context, file hashes/sizes and source reference resolution",
+      "unverified": [
+        "row values",
+        "column existence",
+        "remote equivalence",
+        "full JSON-LD"
+      ]
+    },
+    {
+      "selector": "day4-labelled-corpus-v1",
+      "schema_version": 4
+    }
+  ],
+  "limits": "Signature verification remains unsupported in every mode. Matching hashes do not establish authenticity, predicate truth, signer trust or full Croissant/JSON-LD compliance. Inputs are bounded unaliased regular UTF-8 files under a selected root; remote URLs/contexts are never fetched. Full binary datasets and archive extraction are unsupported.",
+  "network_runtime": "none for default offline workflows",
+  "optional_live_probe": {
+    "status": "not-run",
+    "required": "selected credentials and an explicit budget"
+  },
+  "signature_verification": "unsupported"
+}

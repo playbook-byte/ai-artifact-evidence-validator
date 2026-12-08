@@ -1,0 +1,43 @@
+{
+  "release_version": "0.5.0rc1",
+  "reference_profiles": [
+    {
+      "fixture": "examples/day3-intoto.json",
+      "adapter_profile": "in-toto-statement-v1-local-sha256-v1",
+      "verified_fields": [
+        "statement_type",
+        "subject_sha256_against_local_bytes"
+      ],
+      "unverified_fields": [
+        "predicate_claims",
+        "signer_identity",
+        "signature",
+        "producer_trust"
+      ],
+      "signature_verification": "unsupported",
+      "network_requests": 0
+    },
+    {
+      "fixture": "examples/day3-croissant.json",
+      "adapter_profile": "croissant-1.0-file-references-v1",
+      "verified_fields": [
+        "conformsTo",
+        "fixed_context",
+        "FileObject_sha256_against_local_bytes",
+        "contentSize",
+        "Field_source_FileObject_reference"
+      ],
+      "unverified_fields": [
+        "record_values",
+        "column_existence",
+        "license_rights",
+        "remote_content",
+        "full_JSON-LD_semantics"
+      ],
+      "signature_verification": "unsupported",
+      "network_requests": 0
+    }
+  ],
+  "signature_mode": "unsupported in all release-candidate profiles",
+  "hashes_are_not_authenticity_proofs": true
+}

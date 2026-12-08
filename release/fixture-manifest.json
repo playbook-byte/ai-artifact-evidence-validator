@@ -1,0 +1,124 @@
+{
+  "corpus": {
+    "canonical_input_sha256": "a43fc08ad9b480f60fd012af35ccb777c9aef013d42e649c0c53d07f18f16162",
+    "cases": 50,
+    "matched_cases": 50,
+    "profile": "day4-labelled-corpus-v1",
+    "schema_version": 4,
+    "status_counts": {
+      "fail": 15,
+      "invalid": 25,
+      "pass": 10
+    }
+  },
+  "fixture_license": "Apache-2.0 for original fixture content; upstream code is not vendored",
+  "fixtures": [
+    {
+      "bytes": 589,
+      "path": "examples/adapter-source-pins.json",
+      "sha256": "6b2a87b5922c609cf4abbb88c2b60349bd43d05ff66fb75f4bf2015bfe646f1a"
+    },
+    {
+      "bytes": 27,
+      "path": "examples/artifacts/dataset.txt",
+      "sha256": "9b9c432ed831183ec02ba10e37aeaa09ca3850fb095fbde09bc2bc309d432162"
+    },
+    {
+      "bytes": 1364,
+      "path": "examples/day2.expected.json",
+      "sha256": "2d270bf1884625ab10c269f62a135974d2f022220d50c0c4af0ab7034eb48bd1"
+    },
+    {
+      "bytes": 693,
+      "path": "examples/day2.json",
+      "sha256": "bd3fa5ef7d2def69b6f99ac2df20a1a2756ad6176db09d86e1f5180d91d0758d"
+    },
+    {
+      "bytes": 1064,
+      "path": "examples/day3-croissant.expected.json",
+      "sha256": "4efc2adcaf46db68cbe365bac33b5f0e6053f085226eda88938c6dadd28fdeb4"
+    },
+    {
+      "bytes": 1429,
+      "path": "examples/day3-croissant.json",
+      "sha256": "614814912c53db47d1d536875eb668015b06cc4857eecc282404916dd8c42993"
+    },
+    {
+      "bytes": 925,
+      "path": "examples/day3-intoto.expected.json",
+      "sha256": "4bea231e0b04dc8585d94138578f2092b1129737fc99119ea05913216fb33b20"
+    },
+    {
+      "bytes": 636,
+      "path": "examples/day3-intoto.json",
+      "sha256": "0c4268990654db4d1826f26e60e5c3d59695c07b07e0a98656cfee3b80ab042a"
+    },
+    {
+      "bytes": 25412,
+      "path": "examples/day4.expected.json",
+      "sha256": "415b38859b2efb19a8dc7c6ffce59aa3f4eed5efe4843aea0dbef089c0824c9a"
+    },
+    {
+      "bytes": 58884,
+      "path": "examples/day4.json",
+      "sha256": "2fc13746b2c946a4688cb6347f0a38c2df36f2c545018d1dcf9d26731d8e033f"
+    },
+    {
+      "bytes": 1382,
+      "path": "examples/day5-negative.expected.json",
+      "sha256": "b1c6ae9b13df73646035e3a913ef66d7dd9ce60fb8c83ccb67c9db1a60a0cf78"
+    },
+    {
+      "bytes": 693,
+      "path": "examples/day5-negative.json",
+      "sha256": "83e7652a71695384c1941ad03da3928249753d31e0e4a4a9fa97d35dd727dfe3"
+    },
+    {
+      "bytes": 1364,
+      "path": "examples/day5-recovery.expected.json",
+      "sha256": "2d270bf1884625ab10c269f62a135974d2f022220d50c0c4af0ab7034eb48bd1"
+    },
+    {
+      "bytes": 693,
+      "path": "examples/day5-recovery.json",
+      "sha256": "bd3fa5ef7d2def69b6f99ac2df20a1a2756ad6176db09d86e1f5180d91d0758d"
+    },
+    {
+      "bytes": 1364,
+      "path": "examples/day5.expected.json",
+      "sha256": "2d270bf1884625ab10c269f62a135974d2f022220d50c0c4af0ab7034eb48bd1"
+    },
+    {
+      "bytes": 693,
+      "path": "examples/day5.json",
+      "sha256": "bd3fa5ef7d2def69b6f99ac2df20a1a2756ad6176db09d86e1f5180d91d0758d"
+    },
+    {
+      "bytes": 177,
+      "path": "examples/expected.json",
+      "sha256": "09474ba38f152926398be9b452f08f64ad44b4270be412ef59dc127a1f7cbee5"
+    },
+    {
+      "bytes": 187,
+      "path": "examples/negative.json",
+      "sha256": "cbcc09b2ebb801219b3045d0cead510e1154cadf2ce1a801a6f10383e9352f2f"
+    },
+    {
+      "bytes": 427,
+      "path": "examples/sample.json",
+      "sha256": "3a1a08e6d5fd30ae480adb50cdccf97e70a0daeabf5e04028045bd6e4b8f7ba3"
+    },
+    {
+      "bytes": 27138,
+      "path": "benchmarks/day4-results.json",
+      "sha256": "510ff1a86ffcadd8deb74f83d692c4130387e6c3d4b6ab4a7a21f7df65db1491"
+    }
+  ],
+  "live_provider_probes": {
+    "reason": "no selected access or paid-request budget",
+    "status": "not-run"
+  },
+  "manifest_version": 1,
+  "release_version": "0.5.0rc1",
+  "source_provenance": "shipped examples are authored synthetic fixtures or locally captured synthetic SDK exports"
+}

@@ -53,6 +53,11 @@ def evaluate(payload: dict, *, root=None) -> dict:
         from .corpus import evaluate_corpus
 
         return evaluate_corpus(payload, lambda value: evaluate(value, root=root))
+    if payload.get("adapter_profile") == "binary-artifact-manifest-v1":
+        from .manifest import evaluate_manifest
+
+        request = {key: value for key, value in payload.items() if key != "adapter_profile"}
+        return evaluate_manifest(request, root, binary_files=True)
     if "adapter_profile" in payload:
         from .adapters import evaluate_reference
 

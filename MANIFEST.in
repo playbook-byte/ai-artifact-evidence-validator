@@ -1,7 +1,7 @@
 include LICENSE README.md AGENTS.md CONTRIBUTING.md SECURITY.md
 include pyproject.toml setup.cfg requirements-dev.txt requirements-release.txt
 recursive-include src *.py *.rego
-recursive-include examples *.json *.txt
+recursive-include examples *.json *.txt *.bin
 recursive-include benchmarks *.json
 recursive-include release *.json
 recursive-include docs *.md *.svg *.png

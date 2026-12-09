@@ -1,5 +1,5 @@
 {
-  "release_version": "0.5.0rc1",
+  "release_version": "0.5.0rc2",
   "package": "ai_artifact_evidence",
   "console_script": "ai-artifact-evidence-validator",
   "python": {
@@ -42,6 +42,11 @@
     {
       "selector": "day4-labelled-corpus-v1",
       "schema_version": 4
+    },
+    {
+      "selector": "binary-artifact-manifest-v1",
+      "scope": "Explicit bounded binary artifact integrity profile",
+      "details": "docs/day6-maintenance.md"
     }
   ],
   "limits": "Signature verification remains unsupported in every mode. Matching hashes do not establish authenticity, predicate truth, signer trust or full Croissant/JSON-LD compliance. Inputs are bounded unaliased regular UTF-8 files under a selected root; remote URLs/contexts are never fetched. Full binary datasets and archive extraction are unsupported.",
@@ -50,5 +55,11 @@
     "status": "not-run",
     "required": "selected credentials and an explicit budget"
   },
-  "signature_verification": "unsupported"
+  "signature_verification": "unsupported",
+  "day6_maintenance": {
+    "selector": "binary-artifact-manifest-v1",
+    "scope": "Explicit bounded binary artifact integrity profile",
+    "contract": "docs/day6-maintenance.md",
+    "live_acceptance": "not-run"
+  }
 }

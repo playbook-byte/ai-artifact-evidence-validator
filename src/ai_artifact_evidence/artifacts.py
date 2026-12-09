@@ -12,12 +12,15 @@ from pathlib import Path
 MAX_FILE_BYTES = 65536
 
 
-def read_artifact(root: Path, relative: str, limit: int = MAX_FILE_BYTES) -> bytes:
-    """Read one UTF-8 regular file without following any manifest-path symlink.
+def read_artifact(
+    root: Path, relative: str, limit: int = MAX_FILE_BYTES, *, require_utf8: bool = True
+) -> bytes:
+    """Read one bounded regular file without following any manifest-path symlink.
 
     Absolute paths, parent traversal, empty/dot components, Windows separators,
     special files, hard links and unsupported no-follow platforms are rejected.
     Every descriptor is closed on success or failure. At most limit+1 bytes are read.
+    UTF-8 validation is the default; only an explicit binary profile disables it.
     """
     if not isinstance(relative, str) or not relative or len(relative) > 1024:
         raise ValueError("invalid relative artifact path")
@@ -54,7 +57,8 @@ def read_artifact(root: Path, relative: str, limit: int = MAX_FILE_BYTES) -> byt
             data = b"".join(chunks)
             if len(data) > limit:
                 raise ValueError("artifact content limit exceeded")
-            data.decode("utf-8")
+            if require_utf8:
+                data.decode("utf-8")
             return data
         finally:
             os.close(file_fd)

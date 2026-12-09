@@ -1,5 +1,5 @@
 {
-  "release_version": "0.5.0rc1",
+  "release_version": "0.5.0rc2",
   "reference_profiles": [
     {
       "fixture": "examples/day3-intoto.json",

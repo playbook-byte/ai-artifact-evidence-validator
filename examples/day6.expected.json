@@ -1,0 +1,34 @@
+{
+  "artifact_receipts": [
+    {
+      "bytes": 5,
+      "id": "synthetic_binary",
+      "kind": "dataset",
+      "sha256": "326c46cd3bbe99448e59612c2f37cbb84df62e65a98c1b7d51156c2f8cf95e59"
+    }
+  ],
+  "artifacts": 1,
+  "broken_link_indexes": [],
+  "canonical_metadata": {
+    "artifacts": [
+      {
+        "bytes": 5,
+        "id": "synthetic_binary",
+        "kind": "dataset",
+        "sha256": "326c46cd3bbe99448e59612c2f37cbb84df62e65a98c1b7d51156c2f8cf95e59"
+      }
+    ],
+    "file_content_profile": "bounded-arbitrary-bytes-v1",
+    "links": [],
+    "metadata_sha256": "e66684e8ff569e6d3396c92287767fb9a3d6d5833d6cbe2044e2880aa9a786c3",
+    "schema_version": 2
+  },
+  "canonical_metadata_sha256": "ffda2cdb1763567f17d549a9168e6da9d1b69758d77e1d7a2ad9d031b30cf416",
+  "cycle_detected": false,
+  "hash_mismatch_ids": [],
+  "length_mismatch_ids": [],
+  "passed": true,
+  "profile": "binary-artifact-manifest-v1",
+  "signature_verification": "unsupported",
+  "total_bytes": 5
+}

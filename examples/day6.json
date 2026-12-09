@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "adapter_profile": "binary-artifact-manifest-v1",
+  "artifacts": [
+    {
+      "id": "synthetic_binary",
+      "kind": "dataset",
+      "path": "binary-synthetic.bin",
+      "sha256": "326c46cd3bbe99448e59612c2f37cbb84df62e65a98c1b7d51156c2f8cf95e59",
+      "bytes": 5
+    }
+  ],
+  "links": [],
+  "metadata": {
+    "producer": "synthetic-day6"
+  }
+}

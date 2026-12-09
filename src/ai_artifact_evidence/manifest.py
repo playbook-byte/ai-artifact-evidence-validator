@@ -18,7 +18,7 @@ def canonical_hash(value: object) -> str:
     ).hexdigest()
 
 
-def evaluate_manifest(payload: dict, root: Path | None) -> dict:
+def evaluate_manifest(payload: dict, root: Path | None, *, binary_files: bool = False) -> dict:
     """Check exact byte claims and directed lineage without asserting signer trust."""
     manifest = parse_manifest(payload)
     receipts = []
@@ -30,7 +30,7 @@ def evaluate_manifest(payload: dict, root: Path | None) -> dict:
         if artifact.path is not None:
             if root is None:
                 raise ValueError("file artifacts require a selected root")
-            data = read_artifact(root, artifact.path)
+            data = read_artifact(root, artifact.path, require_utf8=not binary_files)
         else:
             data = artifact.content.encode("utf-8")
             if len(data) > 65536:
@@ -63,9 +63,11 @@ def evaluate_manifest(payload: dict, root: Path | None) -> dict:
         "links": sorted_links,
         "metadata_sha256": canonical_hash(manifest.metadata),
     }
+    if binary_files:
+        metadata["file_content_profile"] = "bounded-arbitrary-bytes-v1"
     return dict(
         graph,
-        profile="artifact-manifest-v2",
+        profile="binary-artifact-manifest-v1" if binary_files else "artifact-manifest-v2",
         passed=not (
             mismatches
             or length_mismatches
